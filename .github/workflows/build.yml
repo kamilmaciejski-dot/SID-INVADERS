@@ -1,0 +1,27 @@
+name: Build SID INVADERS
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run dist:win
+        if: matrix.os == 'windows-latest'
+      - run: npm run dist:linux
+        if: matrix.os == 'ubuntu-latest'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sid-invaders-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.AppImage
+            
