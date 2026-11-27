@@ -1,0 +1,24 @@
+{
+  "name": "sid-invaders",
+  "version": "1.0.0",
+  "description": "SID INVADERS - retro arcade shooter",
+  "author": "Witaj",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.sidinvaders.game",
+    "productName": "SID INVADERS",
+    "files": ["main.js", "index.html"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "linux": { "target": "AppImage", "category": "Game" }
+  }
+}
